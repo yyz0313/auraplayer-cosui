@@ -1,0 +1,142 @@
+# 上游同步：把 ColdP/AuraPlayer 的新提交变基到本仓库 main，成功后自动触发构建。
+# 设计原则：
+#   1. 本仓库 main = 上游 main + 本仓库自己的适配提交（线性历史），因此“除适配外的文件”永远与上游一致。
+#   2. 变基冲突时不自动取舍、不强推，改为建 Issue 提示人工处理，避免悄悄丢改动。
+#   3. 用 GITHUB_TOKEN 推送不会级联触发其它 workflow，所以这里显式调用构建 workflow。
+name: cosui · 同步上游
+
+on:
+  schedule:
+    # 每 6 小时检查一次（GitHub 定时任务可能延迟几分钟到几十分钟）
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      force_build:
+        description: 即使上游没有新提交，也重新构建一次
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: cosui-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: 变基到 upstream/main
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      changed: ${{ steps.rebase.outputs.changed }}
+      version: ${{ steps.meta.outputs.version }}
+      upstream_sha: ${{ steps.meta.outputs.sha }}
+    steps:
+      - name: 检出本仓库
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.COSUI_SYNC_TOKEN || github.token }}
+
+      - name: 配置 git 身份
+        run: |
+          git config user.name "cosui-sync-bot"
+          git config user.email "cosui-sync-bot@users.noreply.github.com"
+
+      - name: 拉取上游
+        run: |
+          set -euo pipefail
+          if git remote get-url upstream >/dev/null 2>&1; then
+            git remote set-url upstream https://github.com/ColdP/AuraPlayer.git
+          else
+            git remote add upstream https://github.com/ColdP/AuraPlayer.git
+          fi
+          git fetch --no-tags upstream main
+          echo "upstream/main = $(git rev-parse upstream/main)"
+
+      - name: 记录上游版本信息
+        id: meta
+        run: |
+          set -euo pipefail
+          version=$(sed -nE 's/^[[:space:]]*versionName[[:space:]]*=[[:space:]]*"([^"]+)".*/\1/p' app/build.gradle.kts | head -n 1)
+          echo "version=${version:-unknown}" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse --short=7 upstream/main)" >> "$GITHUB_OUTPUT"
+
+      - name: 变基并推送
+        id: rebase
+        env:
+          FORCE_BUILD: ${{ inputs.force_build }}
+        run: |
+          set -euo pipefail
+          echo "changed=false" >> "$GITHUB_OUTPUT"
+          if git merge-base --is-ancestor upstream/main HEAD; then
+            if [ "${FORCE_BUILD:-false}" = "true" ]; then
+              echo "上游无新提交，按手动要求继续构建"
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "已是最新上游，跳过"
+            fi
+            exit 0
+          fi
+
+          if ! git rebase upstream/main; then
+            git diff --name-only --diff-filter=U > /tmp/cosui-conflicts.txt || true
+            git rebase --abort || true
+            {
+              echo "changed=conflict"
+              echo "conflicts<<COSUI_EOF"
+              cat /tmp/cosui-conflicts.txt
+              echo "COSUI_EOF"
+            } >> "$GITHUB_OUTPUT"
+            exit 1
+          fi
+
+          git push --force-with-lease origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "已同步到 $(git rev-parse --short=7 HEAD)"
+
+      - name: 冲突时创建 Issue
+        if: failure() && steps.rebase.outputs.changed == 'conflict'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONFLICTS: ${{ steps.rebase.outputs.conflicts }}
+          UPSTREAM_SHA: ${{ steps.meta.outputs.sha }}
+        run: |
+          set -euo pipefail
+          body=$(cat <<EOF
+          上游 ColdP/AuraPlayer 有新提交，自动变基出现冲突，已中止并保持 main 不变（没有强推、没有丢改动）。
+
+          - 上游提交：\`${UPSTREAM_SHA}\`
+          - 冲突文件：
+
+          \`\`\`
+          ${CONFLICTS:-（未获取到冲突文件列表，请查看本次 Actions 日志）}
+          \`\`\`
+
+          处理办法（本地）：
+
+          \`\`\`bash
+          git fetch upstream
+          git rebase upstream/main      # 逐个解决冲突
+          git push --force-with-lease origin main
+          \`\`\`
+
+          解决并推送后，构建会自动重跑；也可以手动运行 “cosui · 构建”。
+          EOF
+          )
+          gh issue create \
+            --title "上游同步冲突：${UPSTREAM_SHA}" \
+            --body "$body" || echo "Issue 创建失败（可能有同类 Issue 或权限不足），请查看 Actions 日志。"
+
+  build:
+    name: 构建
+    needs: sync
+    if: needs.sync.outputs.changed == 'true'
+    uses: ./.github/workflows/build-cosui.yml
+    with:
+      upstream_version: ${{ needs.sync.outputs.version }}
+      upstream_sha: ${{ needs.sync.outputs.upstream_sha }}
+    secrets: inherit
