@@ -1,6 +1,6 @@
 # Aura Player · ColorOS 适配分支（auraplayer-cosui）
 
-这是 [ColdP/AuraPlayer](https://github.com/ColdP/AuraPlayer) 的个人适配分支，仓库名 `auraplayer-cosui`，分支 `main`。
+这是 [ColdP/AuraPlayer](https://github.com/ColdP/AuraPlayer) 的个人适配分支，仓库为 [yyz0313/auraplayer-cosui](https://github.com/yyz0313/auraplayer-cosui)（GitHub fork，页面显示 `forked from ColdP/AuraPlayer`），分支 `main`。
 
 目标只有三件事：
 
@@ -83,6 +83,8 @@ Windows：
 ## 5. 发布到自己的 GitHub（保持 fork 关系）
 
 本分支应当以 **fork** 的形式存在，而不是独立仓库——这样 GitHub 会显示 “forked from ColdP/AuraPlayer”，上游更新也能被 `sync-upstream.yml` 正常拉取。
+
+当前仓库：[yyz0313/auraplayer-cosui](https://github.com/yyz0313/auraplayer-cosui)，已确认 `fork=true`、`parent=ColdP/AuraPlayer`，Actions 已启用（`cosui · 同步上游`、`cosui · 构建` 均为 active）。
 
 ```bash
 # Token 需要 repo + workflow 权限（要推 .github/workflows）

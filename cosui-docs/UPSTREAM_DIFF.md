@@ -1,15 +1,16 @@
 # 与上游的差异（自动生成）
 
 - 上游：`ColdP/AuraPlayer` main @ `f1eaae1`
-- 本分支：`cea4f95`
-- 生成时间：`2026-12-11T20:39:56Z`
+- 本分支：`33f1e03`
+- 生成时间：`2026-12-11T21:15:03Z`
 
 ## 统计
 
 ```
  .github/workflows/build-cosui.yml                  | 199 +++++++++++++++
  .github/workflows/sync-upstream.yml                | 142 +++++++++++
- COSUI.md                                           | 114 +++++++++
+ .gitignore                                         |   3 +
+ COSUI.md                                           | 116 +++++++++
  NOTICE-cosui.md                                    |  34 +++
  README.md                                          |   7 +
  app/src/main/AndroidManifest.xml                   |   7 +
@@ -30,14 +31,15 @@
  cosui-docs/CHECKLIST.md                            |  53 ++++
  cosui-docs/SYNC.md                                 |  99 ++++++++
  cosui-docs/UPSTREAM_DIFF.md                        |  76 ++++++
- cosui-docs/VERSION_LEDGER.md                       |  27 ++
+ cosui-docs/VERSION_LEDGER.md                       |  21 ++
  tools/cosui/bootstrap.ps1                          |  61 +++++
  tools/cosui/bootstrap.sh                           |  25 ++
  tools/cosui/diff-vs-upstream.sh                    |  35 +++
  tools/cosui/gen-keystore.ps1                       |  57 +++++
+ tools/cosui/push-to-github.sh                      |  66 +++++
  tools/cosui/sync-local.ps1                         |  46 ++++
  tools/cosui/sync-local.sh                          |  22 ++
- 30 files changed, 2164 insertions(+), 1 deletion(-)
+ 32 files changed, 2229 insertions(+), 1 deletion(-)
 ```
 
 ## 文件清单
@@ -45,6 +47,7 @@
 ```
 A	.github/workflows/build-cosui.yml
 A	.github/workflows/sync-upstream.yml
+M	.gitignore
 A	COSUI.md
 A	NOTICE-cosui.md
 M	README.md
@@ -71,6 +74,7 @@ A	tools/cosui/bootstrap.ps1
 A	tools/cosui/bootstrap.sh
 A	tools/cosui/diff-vs-upstream.sh
 A	tools/cosui/gen-keystore.ps1
+A	tools/cosui/push-to-github.sh
 A	tools/cosui/sync-local.ps1
 A	tools/cosui/sync-local.sh
 ```

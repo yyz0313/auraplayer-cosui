@@ -2,6 +2,15 @@
 
 > 只保留最近 2 个版本；更早记录见 git 历史（`git log --oneline`）。
 
+## v0.1.2 — 2026-12-12
+
+- **内容**
+  - 上传 GitHub：[yyz0313/auraplayer-cosui](https://github.com/yyz0313/auraplayer-cosui)，确认 `fork=true`、`parent=ColdP/AuraPlayer`
+  - Actions 已启用：`cosui · 同步上游`、`cosui · 构建` 状态 active；推送 `main` 后自动触发首轮构建
+  - 新增 `tools/cosui/push-to-github.sh`（创建/复用 fork → 推送 → 修 origin/upstream → 开 Actions → 校验）
+- **验证**：远端 7 个提交、`.github/workflows` 五个工作流均已注册；`gh` 校验 fork 关系通过
+- **已知**：上游自带 `release.yml` 在 fork 上因缺少签名 Secrets 会失败，属预期；本分支的签名走 `build-cosui.yml` 的 Secrets
+
 ## v0.1.1 — 2026-12-12
 
 - **内容**
@@ -10,18 +19,3 @@
   - 文档补充「已验证 / 未验证」边界：CHECKLIST 新增第 0 节，COSUI.md 更新已知限制
 - **验证**：Debug 编译通过；APK 包名/版本/minSdk/targetSdk 与 `cosui` 类均已核对；真机运行与 CI 首跑待验证
 - **风险**：无新增依赖、无新增 Gradle 模块，改动仍局限在 `cosui/` 包与 5 个上游文件的 15 行插入
-
-## v0.1.0 — 2026-12-12
-
-- **基线**：上游 `ColdP/AuraPlayer` `main` @ `f1eaae1`（versionName 1.0.2，tag `v1.0.2`）
-- **内容**
-  - 新建 `auraplayer-cosui` 分支骨架：上游 + 线性适配提交
-  - CI：`sync-upstream.yml`（每 6 小时变基 + 冲突建 Issue）、`build-cosui.yml`（Debug/Release 构建 + `cosui-latest` 滚动发布）
-  - 适配层入口 `CosuiRuntime`，独立设置 `aura.cosui`
-  - COUI：`ProvideCosuiSkin` + ColorOS 17 令牌 + 皮肤开关 + 「套用 ColorOS 蓝」
-  - 流体云：`FluidCloudPayload` + MediaSession extras + `FluidCloudBackend` 扩展点
-  - 锁屏：`OppoScreenLyricsController`（通用锁屏歌词，默认关闭）
-  - 系统：ColorOS 识别、自启动/电池/通知入口、诊断信息复制
-  - 文档：COSUI.md、cosui-docs/SYNC.md、cosui-docs/ADAPTATION.md、cosui-docs/CHECKLIST.md
-- **验证**：仅静态审查；未在本地编译（环境无 Android SDK/JDK 21），首次 CI 可能需修正
-- **风险**：首次 CI 编译结果未知；流体云/锁屏岛受系统白名单限制
