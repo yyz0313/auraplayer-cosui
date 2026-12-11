@@ -80,7 +80,27 @@ Windows：
 - **签名**：在仓库 Secrets 配置 `SIGNING_KEY_BASE64`、`KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD` 后，CI 会额外产出已签名 Release APK；未配置时只产出 Debug APK。
 - 首次安装提示：本分支用自己的签名，和官方包名相同但签名不同，覆盖安装会失败，需要先卸载官方版本。
 
-## 5. 已知限制（如实说明）
+## 5. 发布到自己的 GitHub（保持 fork 关系）
+
+本分支应当以 **fork** 的形式存在，而不是独立仓库——这样 GitHub 会显示 “forked from ColdP/AuraPlayer”，上游更新也能被 `sync-upstream.yml` 正常拉取。
+
+```bash
+# Token 需要 repo + workflow 权限（要推 .github/workflows）
+GH_TOKEN=github_pat_xxx ./tools/cosui/push-to-github.sh
+```
+
+脚本做四件事：创建（或复用）`<你的账号>/auraplayer-cosui` fork → 推送 `main` → 把 `origin` 指到 fork、`upstream` 指回 ColdP/AuraPlayer → 打开 fork 的 Actions 并校验 `fork=true`、`parent=ColdP/AuraPlayer`。
+
+手动等价操作：
+
+```bash
+git remote set-url origin https://github.com/<你的账号>/auraplayer-cosui.git
+git push -u origin main
+```
+
+> fork 仓库默认关闭 Actions，首次 push 后到 `Settings → Actions → Enable` 打开，否则定时同步不会跑。
+
+## 6. 已知限制（如实说明）
 
 1. **代码已在本地编译通过，但未经真机运行验证**：Debug APK 由 JDK 21.0.13 + SDK 37.2 + NDK 29 实际构建成功（`BUILD SUCCESSFUL`，包名/版本/`cosui` 类均已核对）；播放、锁屏、流体云等运行时行为仍需在 ColorOS 真机上按 [cosui-docs/CHECKLIST.md](cosui-docs/CHECKLIST.md) 第 2 节逐项验证。
 2. **流体云媒体胶囊**由系统 `com.oplus.mediacontroller` 按白名单渲染，普通包名不会出现胶囊；要真正出现官方卡片，需要走 OPPO 泛在服务授权 + SeedlingSupportSDK。
@@ -88,7 +108,7 @@ Windows：
 4. **应用内更新**仍指向上游 `ColdP/auraplayer-updateinfo`，本分支未接管（路线图 R4）。
 5. 设置项暂未接入上游的设置搜索索引（`SettingsSearch.kt`），只能从列表点进去（路线图 R5）。
 
-## 6. 许可
+## 7. 许可
 
 上游为 **AGPL-3.0-or-later**，本分支沿用同一许可，修改内容与日期见 [NOTICE-cosui.md](NOTICE-cosui.md)。
 COUI-Kit 为 MPL-2.0；ColorOS、OPPO、OnePlus、realme 是 OPPO 的商标，本分支与 OPPO 无隶属或背书关系。

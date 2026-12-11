@@ -1,15 +1,15 @@
 # 与上游的差异（自动生成）
 
 - 上游：`ColdP/AuraPlayer` main @ `f1eaae1`
-- 本分支：`95f53b8`
-- 生成时间：`2026-12-11T19:26:37Z`
+- 本分支：`cea4f95`
+- 生成时间：`2026-12-11T20:39:56Z`
 
 ## 统计
 
 ```
  .github/workflows/build-cosui.yml                  | 199 +++++++++++++++
  .github/workflows/sync-upstream.yml                | 142 +++++++++++
- COSUI.md                                           |  94 +++++++
+ COSUI.md                                           | 114 +++++++++
  NOTICE-cosui.md                                    |  34 +++
  README.md                                          |   7 +
  app/src/main/AndroidManifest.xml                   |   7 +
@@ -37,7 +37,7 @@
  tools/cosui/gen-keystore.ps1                       |  57 +++++
  tools/cosui/sync-local.ps1                         |  46 ++++
  tools/cosui/sync-local.sh                          |  22 ++
- 30 files changed, 2144 insertions(+), 1 deletion(-)
+ 30 files changed, 2164 insertions(+), 1 deletion(-)
 ```
 
 ## 文件清单
