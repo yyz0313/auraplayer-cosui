@@ -8,7 +8,8 @@
   - 上传 GitHub：[yyz0313/auraplayer-cosui](https://github.com/yyz0313/auraplayer-cosui)，确认 `fork=true`、`parent=ColdP/AuraPlayer`
   - Actions 已启用：`cosui · 同步上游`、`cosui · 构建` 状态 active；推送 `main` 后自动触发首轮构建
   - 新增 `tools/cosui/push-to-github.sh`（创建/复用 fork → 推送 → 修 origin/upstream → 开 Actions → 校验）
-- **验证**：远端 7 个提交、`.github/workflows` 五个工作流均已注册；`gh` 校验 fork 关系通过
+- **验证**：远端 8 个提交、`.github/workflows` 五个工作流均已注册；`gh` 校验 fork 关系通过
+- **CI 首跑**：`cosui · 构建` 成功（单测 → Debug APK → 上传 Actions 产物 → 更新 `cosui-latest`），产物 SHA256 已与 Release 校验一致
 - **已知**：上游自带 `release.yml` 在 fork 上因缺少签名 Secrets 会失败，属预期；本分支的签名走 `build-cosui.yml` 的 Secrets
 
 ## v0.1.1 — 2026-12-12

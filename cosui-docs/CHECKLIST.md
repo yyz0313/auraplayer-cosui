@@ -9,7 +9,8 @@
 | APK 元信息 | ✅ `package=btm.m.auraplayer`、`versionName=1.0.2`、`minSdk 33`、`targetSdk 37` |
 | 适配类进入产物 | ✅ dex 中可检索到 `btm/m/auraplayer/cosui`（119 处） |
 | 编译期修正 | 1 处：`mutableStateFlow` 工厂改为 `MutableStateFlow(...)`；另清理 1 处多余 `!!` |
-| 尚未验证 | 真机运行行为（见第 2 节）、Release 签名包、GitHub Actions 首次运行 |
+| GitHub Actions 首跑 | ✅ `cosui · 构建` 成功：单测 → Debug APK（75 MB）→ Actions 产物 → `cosui-latest` Release |
+| 尚未验证 | 真机运行行为（见第 2 节）、Release 签名包（需配置签名 Secrets） |
 
 ## 1. 每次上游同步后
 
