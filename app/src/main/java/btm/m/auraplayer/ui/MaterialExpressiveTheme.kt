@@ -572,7 +572,9 @@ internal fun ProvideAuraAppTheme(
             controller = controller,
             textStyles = textStyles,
         ) {
-            ProvideAuraCouiTheme(settings.dynamicColorEnabled, content)
+            ProvideAuraCouiTheme(settings.dynamicColorEnabled) {
+                btm.m.auraplayer.cosui.ProvideCosuiSkin(content = content)
+            }
         }
     }
 }

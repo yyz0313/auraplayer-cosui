@@ -110,6 +110,8 @@ class AuraApplication : Application(), SingletonImageLoader.Factory {
         if (btm.m.auraplayer.widget.WidgetUpdateCoordinator.hasActiveWidgets(this)) {
             btm.m.auraplayer.widget.WidgetUpdateCoordinator.requestUpdate(this)
         }
+        // cosui 分支：ColorOS 适配层入口，其余实现全部收敛在 btm.m.auraplayer.cosui 包内。
+        btm.m.auraplayer.cosui.CosuiRuntime.attach(this)
     }
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)

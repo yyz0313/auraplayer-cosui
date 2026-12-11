@@ -1,3 +1,10 @@
+> **本仓库是 Aura Player 的 ColorOS 适配分支 `auraplayer-cosui`**
+> 除下列适配提交外，其余代码与上游 [ColdP/AuraPlayer](https://github.com/ColdP/AuraPlayer) 保持一致；
+> 上游更新会通过 GitHub Actions 自动变基并重新构建。
+> 分支说明、适配范围与构建方式见 [COSUI.md](COSUI.md)，同步机制见 [cosui-docs/SYNC.md](cosui-docs/SYNC.md)。
+>
+> 本分支同样以 AGPL-3.0-or-later 分发，修改内容与日期见 [NOTICE-cosui.md](NOTICE-cosui.md)。
+
 <p align="center">
   <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="Aura Player 图标" width="128">
 </p>

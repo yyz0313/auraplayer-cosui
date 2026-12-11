@@ -286,6 +286,10 @@ fun SettingsPage(
                     startAction = iconSlot(MiuixIcons.Symbol.Update.toImageVector(), hyperBlue),
                 ) { open("software_update") }
                 Preference(
+                    title = tr("cosui_settings", "ColorOS 适配"),
+                    startAction = iconSlot(MiuixIcons.Symbol.Theme.toImageVector(), hyperPurple),
+                ) { open("cosui_settings") }
+                Preference(
                     title = tr("about", "关于"),
                     startAction = iconSlot(MiuixIcons.Symbol.Info.toImageVector(), hyperGray),
                 ) { open("about") }

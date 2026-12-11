@@ -320,6 +320,7 @@ class PlaybackService : MediaSessionService() {
             .build()
         app.floatingLyricsController.notifyPlaybackChanged()
         app.hyperIslandLyricsController.notifyPlaybackChanged()
+        btm.m.auraplayer.cosui.CosuiRuntime.onSessionAvailable(session)
         WidgetUpdateCoordinator.requestUpdate(this)
         serviceScope.launch {
             while (true) {
@@ -680,6 +681,7 @@ class PlaybackService : MediaSessionService() {
         (application as AuraApplication).cutoutRingController.notifyPlaybackChanged()
         (application as AuraApplication).floatingLyricsController.notifyPlaybackChanged()
         (application as AuraApplication).hyperIslandLyricsController.notifyPlaybackChanged()
+        btm.m.auraplayer.cosui.CosuiRuntime.onSessionReleased()
         WidgetUpdateCoordinator.requestUpdate(this)
         super.onDestroy()
     }

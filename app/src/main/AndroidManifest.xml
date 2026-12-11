@@ -10,10 +10,17 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <!-- cosui：ColorOS 后台保活页/电池优化入口需要，仅用于申请白名单 -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
     <uses-feature android:name="android.hardware.usb.host" android:required="false" />
     <queries>
         <package android:name="com.xiaomi.xmsf" />
         <package android:name="moe.shizuku.privileged.api" />
+        <!-- cosui：ColorOS 自启动/耗电管理设置页可见性（Android 11+ 包可见性） -->
+        <package android:name="com.coloros.safecenter" />
+        <package android:name="com.oplus.safecenter" />
+        <package android:name="com.coloros.phonemanager" />
+        <package android:name="com.oplus.battery" />
     </queries>
     <application android:name=".AuraApplication" android:allowBackup="false"
         android:label="Aura Player" android:icon="@mipmap/ic_launcher"
