@@ -68,6 +68,8 @@ app/src/main/java/btm/m/auraplayer/cosui/   # 本分支自有代码（新增，�
 ./gradlew :app:assembleDebug
 ```
 
+本分支已在 Linux（JDK 21.0.13 + SDK 37.2 + NDK 29.0.13113456 + Build-Tools 37.0.0）真实编译通过，详见 [cosui-docs/CHECKLIST.md](cosui-docs/CHECKLIST.md) 第 0 节。
+
 Windows：
 
 ```powershell
@@ -80,7 +82,7 @@ Windows：
 
 ## 5. 已知限制（如实说明）
 
-1. **本仓库代码尚未在本地完整编译验证**：当前生成环境没有 Android SDK / JDK 21，只做了静态审查；首次 GitHub Actions 运行可能需要 1–2 轮修正，风险点集中在 Media3 会话 API 与 Miuix/COUI 组件签名（代码已按上游现有写法对齐）。
+1. **代码已在本地编译通过，但未经真机运行验证**：Debug APK 由 JDK 21.0.13 + SDK 37.2 + NDK 29 实际构建成功（`BUILD SUCCESSFUL`，包名/版本/`cosui` 类均已核对）；播放、锁屏、流体云等运行时行为仍需在 ColorOS 真机上按 [cosui-docs/CHECKLIST.md](cosui-docs/CHECKLIST.md) 第 2 节逐项验证。
 2. **流体云媒体胶囊**由系统 `com.oplus.mediacontroller` 按白名单渲染，普通包名不会出现胶囊；要真正出现官方卡片，需要走 OPPO 泛在服务授权 + SeedlingSupportSDK。
 3. **锁屏岛歌词**是 ColorOS 16 的合作能力（目前公开的都是酷狗、网易云等），三方无法直接接入；本分支提供的是通用「锁屏歌词通知」。
 4. **应用内更新**仍指向上游 `ColdP/auraplayer-updateinfo`，本分支未接管（路线图 R4）。

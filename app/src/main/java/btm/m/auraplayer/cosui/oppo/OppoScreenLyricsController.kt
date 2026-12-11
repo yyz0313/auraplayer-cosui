@@ -98,7 +98,7 @@ class OppoScreenLyricsController(
             return
         }
         if (line == lastLine && isPosted()) return
-        post(payload!!, line)
+        post(payload, line)
     }
 
     private fun isPosted(): Boolean = runCatching {

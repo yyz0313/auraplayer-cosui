@@ -1,5 +1,16 @@
 # 检查清单
 
+## 0. 本分支已完成的验证（2026-12-12）
+
+| 项目 | 结果 |
+|---|---|
+| 工具链 | JDK 21.0.13（Temurin）、SDK Platform 37.2、Build-Tools 37.0.0、NDK 29.0.13113456、Gradle 9.6.1 |
+| `:app:assembleDebug` | ✅ `BUILD SUCCESSFUL`，产出 `app-debug.apk`（75 MB，arm64-v8a） |
+| APK 元信息 | ✅ `package=btm.m.auraplayer`、`versionName=1.0.2`、`minSdk 33`、`targetSdk 37` |
+| 适配类进入产物 | ✅ dex 中可检索到 `btm/m/auraplayer/cosui`（119 处） |
+| 编译期修正 | 1 处：`mutableStateFlow` 工厂改为 `MutableStateFlow(...)`；另清理 1 处多余 `!!` |
+| 尚未验证 | 真机运行行为（见第 2 节）、Release 签名包、GitHub Actions 首次运行 |
+
 ## 1. 每次上游同步后
 
 - [ ] `git log --oneline -5`：最上方是上游最新提交，其后是 cosui 适配提交

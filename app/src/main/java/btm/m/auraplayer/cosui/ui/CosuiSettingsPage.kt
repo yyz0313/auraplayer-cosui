@@ -26,7 +26,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.flow.mutableStateFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import btm.m.auraplayer.AuraViewModel
 import btm.m.auraplayer.cosui.CosuiDevice
 import btm.m.auraplayer.cosui.CosuiRuntime
@@ -40,7 +40,7 @@ import btm.m.auraplayer.ui.tr
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
-private val EmptyPayload = mutableStateFlow<FluidCloudPayload?>(null)
+private val EmptyPayload = MutableStateFlow<FluidCloudPayload?>(null)
 
 private const val COSUI_VERSION = "0.1.0"
 
