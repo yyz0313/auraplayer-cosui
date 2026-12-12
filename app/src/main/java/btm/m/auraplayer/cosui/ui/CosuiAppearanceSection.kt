@@ -61,8 +61,9 @@ fun CosuiAppearanceSection(model: AuraViewModel) {
     Group(tr("cosui_section", "ColorOS 适配")) {
         SwitchPreference(
             title = tr("cosui_skin", "ColorOS 17 皮肤层"),
-            summary = tr("cosui_skin_summary", "用 COUI-Kit 令牌渲染卡片、圆角与强调色；与「主题与颜色 → 界面风格 → ColorOS 17」配合使用"),
-            checked = state.skinEnabled,
+            summary = tr("cosui_skin_summary", "在其他界面风格下也套用 COUI-Kit 令牌；界面风格选 ColorOS 17 时自动启用"),
+            checked = state.skinEnabled || cosui,
+            enabled = !cosui,
         ) { enabled -> store.update { it.copy(skinEnabled = enabled) } }
         Preference(
             title = tr("cosui_apply_accent", "套用 ColorOS 蓝"),
@@ -124,11 +125,12 @@ private fun CosuiNativeSection(
     CouiGroup(title = tr("cosui_section", "ColorOS 适配"), colors = colors) {
         CouiSwitchRow(
             title = tr("cosui_skin", "ColorOS 17 皮肤层"),
-            summary = tr("cosui_skin_summary", "用 COUI-Kit 令牌渲染卡片、圆角与强调色；与「主题与颜色 → 界面风格 → ColorOS 17」配合使用"),
-            checked = state.skinEnabled,
+            summary = tr("cosui_skin_summary", "在其他界面风格下也套用 COUI-Kit 令牌；界面风格选 ColorOS 17 时自动启用"),
+            checked = true,
+            enabled = false,
             colors = colors,
             dark = dark,
-        ) { enabled -> store.update { it.copy(skinEnabled = enabled) } }
+        ) { }
         Divider(color = colors.divider)
         CouiItemRow(
             title = tr("cosui_apply_accent", "套用 ColorOS 蓝"),
@@ -221,6 +223,7 @@ private fun CouiSwitchRow(
     checked: Boolean,
     colors: CouiPageColors,
     dark: Boolean,
+    enabled: Boolean = true,
     onCheckedChange: (Boolean) -> Unit,
 ) {
     CouiItem(
@@ -237,6 +240,7 @@ private fun CouiSwitchRow(
                 checked = checked,
                 onCheckedChange = onCheckedChange,
                 dark = dark,
+                enabled = enabled,
             )
         },
     ) {
