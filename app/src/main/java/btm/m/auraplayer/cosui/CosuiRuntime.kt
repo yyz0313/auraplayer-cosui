@@ -4,7 +4,6 @@ package btm.m.auraplayer.cosui
 import androidx.media3.session.MediaSession
 import btm.m.auraplayer.AuraApplication
 import btm.m.auraplayer.cosui.oppo.OppoFluidCloudController
-import btm.m.auraplayer.cosui.oppo.OppoScreenLyricsController
 
 /**
  * cosui 适配层的唯一入口。
@@ -22,19 +21,16 @@ object CosuiRuntime {
     var fluidCloud: OppoFluidCloudController? = null
         private set
 
-    @Volatile
-    var screenLyrics: OppoScreenLyricsController? = null
-        private set
-
     private val attachLock = Any()
 
     fun attach(app: AuraApplication) {
         synchronized(attachLock) {
             if (settings != null) return
+            CosuiCrashGuard.installCrashLogger(app)
+            CosuiCrashGuard.rollbackIfPending(app)
             val store = CosuiSettings(app)
             settings = store
             fluidCloud = OppoFluidCloudController(app, store).also { it.start() }
-            screenLyrics = OppoScreenLyricsController(app, store).also { it.start() }
         }
     }
 

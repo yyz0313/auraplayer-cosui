@@ -35,7 +35,7 @@ import com.itos.coui.text.CouiTextKind
 import com.itos.coui.text.Text as CouiText
 import com.itos.coui.theme.CouiTheme
 
-private const val COSUI_VERSION = "0.2.0"
+private const val COSUI_VERSION = "0.3.0"
 
 /**
  * 外观页里的 ColorOS 适配分组。
@@ -79,14 +79,12 @@ fun CosuiAppearanceSection(model: AuraViewModel) {
             summary = tr("cosui_fluid_cloud_settings_summary", "总开关在「设置 → 通知与控制中心 → 流体云」，系统按应用白名单接管媒体卡片"),
         ) { openNotificationSettings(context) }
         SwitchPreference(
-            title = tr("cosui_lockscreen_lyrics", "锁屏歌词（通用方案）"),
-            summary = tr("cosui_lockscreen_lyrics_summary", "仅息屏/锁屏时用一条低优先级通知显示当前歌词行，解锁后自动消失；非 ColorOS 锁屏岛歌词"),
+            title = tr("cosui_lockscreen_lyrics", "ColorOS 锁屏岛歌词"),
+            summary = tr("cosui_lockscreen_lyrics_summary", "把歌词写进本应用 MediaSession 的 lyricInfo，由 ColorOS 原生锁屏岛/锁屏歌词页渲染，不改动播放与通知"),
             checked = state.lockscreenLyricsEnabled,
         ) { enabled ->
             store.update { it.copy(lockscreenLyricsEnabled = enabled) }
-            if (enabled) {
-                Toast.makeText(context, tr("cosui_lockscreen_hint", "锁屏并息屏后生效，需要通知权限"), Toast.LENGTH_SHORT).show()
-            }
+            if (!enabled) btm.m.auraplayer.cosui.oppo.CosuiLockScreenLyrics.clear(null)
         }
         Preference(
             title = tr("cosui_autostart", "自启动 / 后台运行"),
@@ -153,16 +151,14 @@ private fun CosuiNativeSection(
         ) { openNotificationSettings(context) }
         Divider(color = colors.divider)
         CouiSwitchRow(
-            title = tr("cosui_lockscreen_lyrics", "锁屏歌词（通用方案）"),
-            summary = tr("cosui_lockscreen_lyrics_summary", "仅息屏/锁屏时用一条低优先级通知显示当前歌词行，解锁后自动消失；非 ColorOS 锁屏岛歌词"),
+            title = tr("cosui_lockscreen_lyrics", "ColorOS 锁屏岛歌词"),
+            summary = tr("cosui_lockscreen_lyrics_summary", "把歌词写进本应用 MediaSession 的 lyricInfo，由 ColorOS 原生锁屏岛/锁屏歌词页渲染，不改动播放与通知"),
             checked = state.lockscreenLyricsEnabled,
             colors = colors,
             dark = dark,
         ) { enabled ->
             store.update { it.copy(lockscreenLyricsEnabled = enabled) }
-            if (enabled) {
-                Toast.makeText(context, tr("cosui_lockscreen_hint", "锁屏并息屏后生效，需要通知权限"), Toast.LENGTH_SHORT).show()
-            }
+            if (!enabled) btm.m.auraplayer.cosui.oppo.CosuiLockScreenLyrics.clear(null)
         }
         Divider(color = colors.divider)
         CouiItemRow(
@@ -287,6 +283,11 @@ private fun copyDiagnostics(context: Context, model: AuraViewModel) {
         appendLine("batteryOptimized=${OppoIntents.isIgnoringBatteryOptimizations(context)}")
         appendLine("uiStyle=${model.settings.value.uiStyle}")
         appendLine("payload=${payload?.let { "${it.title} / ${it.artist} / ${it.lyricLine} / ${it.positionMs}ms" } ?: "null"}")
+        runCatching {
+            val app = model.getApplication<btm.m.auraplayer.AuraApplication>()
+            btm.m.auraplayer.cosui.CosuiCrashGuard.lastReason(app)?.let { appendLine("lastGuard=$it") }
+            btm.m.auraplayer.cosui.CosuiCrashGuard.lastCrash(app)?.let { appendLine("lastCrash:"); appendLine(it) }
+        }
     }
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
     clipboard?.setPrimaryClip(ClipData.newPlainText("cosui diagnostics", text))

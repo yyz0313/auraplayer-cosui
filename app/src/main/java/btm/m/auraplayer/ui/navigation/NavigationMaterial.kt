@@ -61,6 +61,7 @@ object NavigationMaterialSettings {
         NavigationStyle.LIQUID_GLASS,
         NavigationStyle.HYPER_OS,
         NavigationStyle.SOFT_GLASS,
+        NavigationStyle.COSUI,
     )
     private val fields = listOf("blur", "opacity", "refraction", "thickness", "highlight", "dispersion", "selection_opacity", "press_boost")
     fun defaults(style: NavigationStyle): NavigationMaterial = when (style) {
@@ -73,6 +74,11 @@ object NavigationMaterialSettings {
             highlight = 155, dispersion = true,
         )
         NavigationStyle.SOFT_GLASS -> NavigationMaterial(selectionOpacity = 169)
+        // COUI 观感：高模糊、低不透明、边缘有折射与色散，圆角由样式自身给足。
+        NavigationStyle.COSUI -> NavigationMaterial(
+            blur = 240, opacity = 55, refraction = 40, thickness = 120,
+            highlight = 150, selectionOpacity = 160, dispersion = true,
+        )
         else -> NavigationMaterial()
     }
 }

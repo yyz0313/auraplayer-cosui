@@ -959,6 +959,7 @@ class AuraSettings(context: Context) {
         fun normalizeUiStyle(raw: String?): String = when (raw) {
             "material" -> "material"
             "one" -> "one"
+            "cosui" -> "cosui"
             else -> "hyper"
         }
     }

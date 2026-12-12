@@ -203,7 +203,6 @@ internal fun HomeOrderPage(
         AppUiStyle.MATERIAL -> 22.dp
         AppUiStyle.HYPER -> 22.5.dp
         AppUiStyle.COSUI -> 22.5.dp
-        AppUiStyle.COSUI -> 22.5.dp
     }
     val cardShape = RoundedCornerShape(cardRadius)
     val surfaceBg = MiuixTheme.colorScheme.surface

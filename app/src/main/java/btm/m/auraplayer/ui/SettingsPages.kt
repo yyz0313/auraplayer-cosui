@@ -602,7 +602,11 @@ fun ThemePage(model: AuraViewModel, padding: PaddingValues) {
                 SettingsHighlightItem("theme_interface_style") {
                     GlassDropdownPreference(tr("interface_style", "界面风格"), styleOptions,
                         styleValues.indexOf(value.uiStyle).coerceAtLeast(0), backdrop = LocalToolbarBackdrop.current) { index ->
-                        model.updateSettings { it.copy(uiStyle = styleValues[index]) }
+                        val nextStyle = styleValues[index]
+                        if (nextStyle == "cosui") runCatching {
+                            btm.m.auraplayer.cosui.CosuiCrashGuard.markPending(model.getApplication())
+                        }
+                        model.updateSettings { it.copy(uiStyle = nextStyle) }
                     }
                 }
                 SettingsHighlightItem("disable_advanced_material") {

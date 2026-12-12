@@ -110,6 +110,12 @@ internal val paletteStyles = listOf(ThemePaletteStyle.TonalSpot, ThemePaletteSty
 @Composable
 fun AuraRoot(model: AuraViewModel) {
     val settings = model.settings.value
+    LaunchedEffect(settings.uiStyle) {
+        if (settings.uiStyle == "cosui") {
+            kotlinx.coroutines.delay(1200)
+            runCatching { btm.m.auraplayer.cosui.CosuiCrashGuard.confirm(model.getApplication()) }
+        }
+    }
     SideEffect { I18n.language = settings.language }
     ProvideAuraAppTheme(
         settings = settings,

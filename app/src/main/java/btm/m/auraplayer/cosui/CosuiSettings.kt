@@ -16,8 +16,8 @@ class CosuiSettings(context: Context) {
     data class State(
         /** 是否启用 ColorOS 皮肤层（COUI-Kit 主题 + ColorOS 17 设计令牌）。 */
         val skinEnabled: Boolean = false,
-        /** 是否在锁屏/息屏时用一条低优先级通知显示当前歌词行（通用方案，非系统锁屏岛）。 */
-        val lockscreenLyricsEnabled: Boolean = false,
+        /** 是否把歌词写进 MediaSession 的 `lyricInfo`，由 ColorOS 原生锁屏岛/锁屏歌词页渲染。 */
+        val lockscreenLyricsEnabled: Boolean = true,
         /** 是否把播放状态同步到 MediaSession extras / 已注册的流体云后端。 */
         val fluidCloudEnabled: Boolean = true,
     )
@@ -39,7 +39,7 @@ class CosuiSettings(context: Context) {
 
     private fun read(): State = State(
         skinEnabled = prefs.getBoolean(KEY_SKIN, false),
-        lockscreenLyricsEnabled = prefs.getBoolean(KEY_LOCKSCREEN_LYRICS, false),
+        lockscreenLyricsEnabled = prefs.getBoolean(KEY_LOCKSCREEN_LYRICS, true),
         fluidCloudEnabled = prefs.getBoolean(KEY_FLUID_CLOUD, true),
     )
 

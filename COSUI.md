@@ -118,3 +118,11 @@ git push -u origin main
 
 上游为 **AGPL-3.0-or-later**，本分支沿用同一许可，修改内容与日期见 [NOTICE-cosui.md](NOTICE-cosui.md)。
 COUI-Kit 为 MPL-2.0；ColorOS、OPPO、OnePlus、realme 是 OPPO 的商标，本分支与 OPPO 无隶属或背书关系。
+
+## v0.3.0 关键变更
+
+- 界面风格 `ColorOS 17` 现在真正生效（`normalizeUiStyle` 之前把 `cosui` 回退成 `hyper`）。
+- 锁屏岛歌词走 ColorOS 原生通道：本应用把 `MediaMetadata["lyricInfo"]` 写进自己的 MediaSession，
+  系统锁屏歌词页 / 锁屏岛 / AOD 直接渲染，不再使用通知或悬浮窗。
+- `ColorOS 玻璃` 回归官方玻璃管线；`ColorOS 悬浮导航栏` 可在导航栏材质参数页调节。
+- 崩溃自愈：切风格异常退出会自动回退，并在「复制诊断信息」里给出栈。

@@ -1080,6 +1080,7 @@ class AuraViewModel(application: Application) : AndroidViewModel(application) {
                     hasDualTranslationSources = resolved.hasDualTranslationSources
                     lyrics = resolved.select(lyricTranslationSource)
                     if (lyrics.isNotEmpty()) lyricsLoading = false
+                    btm.m.auraplayer.cosui.oppo.CosuiLockScreenLyrics.publish(controller, song, lyrics)
                 }
             } catch (e: CancellationException) { throw e }
             catch (e: Exception) { android.util.Log.w("AuraLyrics", "Lyrics lookup failed", e) }
@@ -1094,6 +1095,7 @@ class AuraViewModel(application: Application) : AndroidViewModel(application) {
         lyricTranslationSource = source
         playbackPreferences.translationSource = source
         resolvedLyricsVariant?.let { lyrics = it.select(source) }
+        current?.let { song -> btm.m.auraplayer.cosui.oppo.CosuiLockScreenLyrics.publish(controller, song, lyrics) }
         app.floatingLyricsController.notifyTranslationSourceChanged()
         app.hyperIslandLyricsController.notifyTranslationSourceChanged()
     }
@@ -1124,6 +1126,7 @@ class AuraViewModel(application: Application) : AndroidViewModel(application) {
             lyrics = updated.select(lyricTranslationSource)
             lyricsLoading = false
         }
+        btm.m.auraplayer.cosui.oppo.CosuiLockScreenLyrics.publish(controller, song, lyrics)
         app.floatingLyricsController.updateResolvedLyrics(song.key, updated)
         app.hyperIslandLyricsController.updateResolvedLyrics(song.key, updated)
         lyricRepository.updateResolvedLyrics(song.key, updated)
