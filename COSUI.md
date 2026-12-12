@@ -81,7 +81,7 @@ Windows：
 ```
 
 - **CI 构建**：push 到 `main`、手动触发、或上游同步成功后自动执行，产物在 Actions 与 `cosui-latest` Release；
-- **正式版签名**：仓库 Secrets 已配置 `SIGNING_KEY_BASE64`、`KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD`，CI 会同时产出 `-debug.apk` 和已签名 `-release.apk`；签名密钥与口令只保存在维护者本地，不进入仓库。
+- **正式版签名**：仓库 Secrets 已配置 `SIGNING_KEY_BASE64`、`KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD`，CI 会同时产出 `-debug.apk` 和已签名 `-release.apk`；最新正式版为 `AuraPlayer-cosui-1.0.2-20261212-1596ce2-release.apk`（SHA-256 `441ae7e9…9aba61d`），签名证书 `CN=auraplayer-cosui`（SHA-256 `c24c9ae5…67c23a`）。签名密钥与口令只保存在维护者本地，不进入仓库。
 - 首次安装提示：本分支用自己的签名，和官方包名相同但签名不同，覆盖安装会失败，需要先卸载官方版本。
 
 ## 5. 发布到自己的 GitHub（保持 fork 关系）

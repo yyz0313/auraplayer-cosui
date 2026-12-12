@@ -12,7 +12,9 @@
 | GitHub Actions 首跑 | ✅ `cosui · 构建` 成功：单测 → Debug APK（75 MB）→ Actions 产物 → `cosui-latest` Release |
 | v0.2.0 编译 | ✅ 补齐 `AppUiStyle.COSUI` / `NavigationStyle.COSUI` / `WidgetStyle.COSUI` 后，`:app:compileDebugKotlin` 与 `:app:assembleDebug` 均通过 |
 | 签名 Secrets | ✅ `SIGNING_KEY_BASE64`、`KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD` 已写入仓库（值不在仓库内） |
-| 尚未验证 | 真机运行行为（见第 2 节）、签名 Release 在 CI 的首次产出 |
+| 签名 Release | ✅ CI run `48930191255`（commit `1596ce2`）产出 `AuraPlayer-cosui-1.0.2-20261212-1596ce2-release.apk`（15 MB） |
+| 正式版校验 | ✅ `apksigner` V2 通过，证书 `CN=auraplayer-cosui`，SHA-256 `c24c9ae5…67c23a`；APK SHA-256 `441ae7e9…9aba61d` |
+| 尚未验证 | 真机运行行为（见第 2 节）；ColorOS 17 风格观感需实机确认 |
 
 ## 1. 每次上游同步后
 
