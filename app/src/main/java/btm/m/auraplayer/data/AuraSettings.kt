@@ -321,7 +321,8 @@ internal fun defaultLocalBannerStyleConfig(style: LocalBannerStyle): LocalBanner
 enum class AppGlassMaterial(val preferenceValue: String) {
     GLASS("glass"),
     HYPER_GLASS("hyper_glass"),
-    SOFT_GLASS("soft_glass");
+    SOFT_GLASS("soft_glass"),
+    COSUI("cosui");
 
     companion object {
         fun fromPreference(value: String?): AppGlassMaterial =

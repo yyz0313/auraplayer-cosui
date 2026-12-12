@@ -15,6 +15,7 @@ enum class WidgetStyle {
     BLUR,
     MATERIAL,
     ONE,
+    COSUI,
 }
 
 enum class WidgetColorMode {
@@ -118,6 +119,7 @@ data class DesktopWidgetConfig(
             WidgetStyle.BLUR -> WidgetBackgroundMode.BLUR_COVER
             WidgetStyle.MATERIAL -> WidgetBackgroundMode.AURORA_GLOW
             WidgetStyle.ONE -> WidgetBackgroundMode.SOLID_TONAL
+            WidgetStyle.COSUI -> WidgetBackgroundMode.SOLID_TONAL
             WidgetStyle.FOLLOW_PLAYER -> WidgetBackgroundMode.BLUR_COVER
         }
         else -> backgroundMode

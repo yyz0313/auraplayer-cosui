@@ -121,7 +121,7 @@ private fun rememberFastScrollerPalette(): FastScrollerPalette = when (LocalAppU
             bubbleSubtitle = scheme.onSurfaceVariant,
         )
     }
-    AppUiStyle.HYPER -> {
+    AppUiStyle.HYPER, AppUiStyle.COSUI -> {
         val colors = MiuixTheme.colorScheme
         FastScrollerPalette(
             accent = colors.primary,

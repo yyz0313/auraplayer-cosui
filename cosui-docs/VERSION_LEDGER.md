@@ -2,21 +2,24 @@
 
 > 只保留最近 2 个版本；更早记录见 git 历史（`git log --oneline`）。
 
+## v0.2.0 — 2026-12-12
+
+- **内容**
+  - `AppUiStyle` 新增 `COSUI`：`主题与颜色 → 界面风格` 出现 `ColorOS 17`
+  - 材质新增 `ColorOS 纯色卡片`；导航栏新增 `ColorOS 悬浮导航栏`
+  - 桌面小组件新增 `ColorOS 卡片` 样式
+  - 外观页内置「ColorOS 适配」分组，删除独立 `CosuiSettingsPage` 与入口
+  - COSUI 风格下「ColorOS 适配」分组改用 COUI-Kit 原生 `Group/Item/Divider/Switch`
+  - 表面色对齐 COUI-Kit `CouiPresets`；品牌蓝改为 COUI 官方 `#0080FF`
+  - 新增 Release 签名密钥并写入仓库 Secrets，CI 可产出已签名正式版
+- **验证**：`:app:compileDebugKotlin`、`:app:assembleDebug` 通过；穷尽 `when` 全部补齐；签名 Secrets 已确认存在
+- **风险**：UI 枚举扩散到 24 个上游文件，上游改这些文件时可能产生机械冲突；真机观感待用户验证
+
 ## v0.1.2 — 2026-12-12
 
 - **内容**
   - 上传 GitHub：[yyz0313/auraplayer-cosui](https://github.com/yyz0313/auraplayer-cosui)，确认 `fork=true`、`parent=ColdP/AuraPlayer`
-  - Actions 已启用：`cosui · 同步上游`、`cosui · 构建` 状态 active；推送 `main` 后自动触发首轮构建
-  - 新增 `tools/cosui/push-to-github.sh`（创建/复用 fork → 推送 → 修 origin/upstream → 开 Actions → 校验）
-- **验证**：远端 8 个提交、`.github/workflows` 五个工作流均已注册；`gh` 校验 fork 关系通过
-- **CI 首跑**：`cosui · 构建` 成功（单测 → Debug APK → 上传 Actions 产物 → 更新 `cosui-latest`），产物 SHA256 已与 Release 校验一致
-- **已知**：上游自带 `release.yml` 在 fork 上因缺少签名 Secrets 会失败，属预期；本分支的签名走 `build-cosui.yml` 的 Secrets
+  - Actions 已启用；新增 `tools/cosui/push-to-github.sh`
+- **验证**：远端 8 个提交、5 个工作流已注册；CI 首跑成功，`cosui-latest` Release 已更新
+- **已知**：上游 `release.yml` 缺签名 Secrets 会失败，属预期
 
-## v0.1.1 — 2026-12-12
-
-- **内容**
-  - 修复首次真实编译暴露的问题：`mutableStateFlow` 工厂 → `MutableStateFlow(...)`；去掉 `OppoScreenLyricsController` 中多余的 `!!`
-  - 本机搭好 JDK 21.0.13 + SDK 37.2 + NDK 29 + Build-Tools 37.0.0，`:app:assembleDebug` 真实通过（75 MB Debug APK）
-  - 文档补充「已验证 / 未验证」边界：CHECKLIST 新增第 0 节，COSUI.md 更新已知限制
-- **验证**：Debug 编译通过；APK 包名/版本/minSdk/targetSdk 与 `cosui` 类均已核对；真机运行与 CI 首跑待验证
-- **风险**：无新增依赖、无新增 Gradle 模块，改动仍局限在 `cosui/` 包与 5 个上游文件的 15 行插入

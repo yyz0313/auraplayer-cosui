@@ -114,6 +114,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import btm.m.auraplayer.data.Appearance
+import btm.m.auraplayer.cosui.withCosuiColors
 import btm.m.auraplayer.data.ColorExtractionMode
 import btm.m.auraplayer.ui.navigation.DampedDragAnimation
 import btm.m.auraplayer.ui.navigation.HostTab
@@ -147,7 +148,7 @@ import top.yukonga.miuix.kmp.theme.darkColorScheme
 import top.yukonga.miuix.kmp.theme.lightColorScheme
 import kotlin.math.roundToInt
 
-enum class AppUiStyle { HYPER, MATERIAL, ONE }
+enum class AppUiStyle { HYPER, MATERIAL, ONE, COSUI }
 
 val LocalAppUiStyle = staticCompositionLocalOf { AppUiStyle.HYPER }
 
@@ -159,6 +160,7 @@ val LocalAdaptIrregularCovers = staticCompositionLocalOf { false }
 internal fun resolveBottomBarChromeUiStyle(navigationStyle: String): AppUiStyle = when (navigationStyle) {
     "one" -> AppUiStyle.ONE
     "material" -> AppUiStyle.MATERIAL
+    "cosui" -> AppUiStyle.COSUI
     else -> AppUiStyle.HYPER
 }
 
@@ -595,6 +597,7 @@ internal fun AuraUiTheme(
     val style = when (uiStyle) {
         "material" -> AppUiStyle.MATERIAL
         "one" -> AppUiStyle.ONE
+        "cosui" -> AppUiStyle.COSUI
         else -> AppUiStyle.HYPER
     }
     val isDark = when (themeMode) {
@@ -704,6 +707,19 @@ internal fun AuraUiTheme(
             MiuixTheme(colors = animatedColors, textStyles = textStyles) {
                 CompositionLocalProvider(
                     LocalAppUiStyle provides AppUiStyle.HYPER,
+                    LocalAuraExpressiveScheme provides expressiveScheme,
+                    LocalAuraOklabScheme provides if (isOklab) oklabScheme else null,
+                    content = content,
+                )
+            }
+        }
+        AppUiStyle.COSUI -> {
+            val accent = controller.currentColors().primary
+            val base = if (isDark) darkColorScheme() else lightColorScheme()
+            val mapped = remember(base, accent, isDark) { base.withCosuiColors(accent, isDark) }
+            MiuixTheme(colors = mapped, textStyles = textStyles) {
+                CompositionLocalProvider(
+                    LocalAppUiStyle provides AppUiStyle.COSUI,
                     LocalAuraExpressiveScheme provides expressiveScheme,
                     LocalAuraOklabScheme provides if (isOklab) oklabScheme else null,
                     content = content,
@@ -1608,7 +1624,7 @@ internal fun AuraCheckbox(
             OneUiCheckbox(checked = checked, enabled = enabled, onCheckedChange = onCheckedChange, modifier = modifier)
             return
         }
-        AppUiStyle.HYPER -> {
+        AppUiStyle.HYPER, AppUiStyle.COSUI -> {
             Checkbox(
                 state = ToggleableState(checked),
                 enabled = enabled,
@@ -1709,7 +1725,7 @@ internal fun AuraTextField(
             )
             return
         }
-        AppUiStyle.HYPER -> {
+        AppUiStyle.HYPER, AppUiStyle.COSUI -> {
             TextField(
                 value = value,
                 onValueChange = onValueChange,

@@ -286,10 +286,6 @@ fun SettingsPage(
                     startAction = iconSlot(MiuixIcons.Symbol.Update.toImageVector(), hyperBlue),
                 ) { open("software_update") }
                 Preference(
-                    title = tr("cosui_settings", "ColorOS 适配"),
-                    startAction = iconSlot(MiuixIcons.Symbol.Theme.toImageVector(), hyperPurple),
-                ) { open("cosui_settings") }
-                Preference(
                     title = tr("about", "关于"),
                     startAction = iconSlot(MiuixIcons.Symbol.Info.toImageVector(), hyperGray),
                 ) { open("about") }
@@ -432,6 +428,7 @@ internal fun InlineSettingControl(key: InlineSettingKey, model: AuraViewModel) {
                     NavigationStyle.LIQUID_GLASS to tr("nav_liquid", "液态玻璃导航栏"),
                     NavigationStyle.MATERIAL to tr("nav_material", "Material 导航栏"),
                     NavigationStyle.ONE to tr("nav_one", "One UI 导航栏"),
+                    NavigationStyle.COSUI to tr("nav_cosui", "ColorOS 悬浮导航栏"),
                 )
                 val navigation = NavigationStyle.fromPreference(value.navigation)
                 GlassDropdownPreference(
@@ -600,8 +597,8 @@ fun ThemePage(model: AuraViewModel, padding: PaddingValues) {
     LazyColumn(pageContentModifier(), state = listState, contentPadding = padding, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
             Group(tr("theme", "主题")) {
-                val styleOptions = listOf(tr("style_hyper", "Hyper"), tr("style_material", "Material"), tr("style_one", "One"))
-                val styleValues = listOf("hyper", "material", "one")
+                val styleOptions = listOf(tr("style_hyper", "Hyper"), tr("style_material", "Material"), tr("style_one", "One"), tr("style_cosui", "ColorOS 17"))
+                val styleValues = listOf("hyper", "material", "one", "cosui")
                 SettingsHighlightItem("theme_interface_style") {
                     GlassDropdownPreference(tr("interface_style", "界面风格"), styleOptions,
                         styleValues.indexOf(value.uiStyle).coerceAtLeast(0), backdrop = LocalToolbarBackdrop.current) { index ->

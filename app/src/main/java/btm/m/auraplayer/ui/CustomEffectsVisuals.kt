@@ -195,7 +195,7 @@ private fun rememberCustomVisualColors(): CustomVisualColors {
                 zeroLine = oklabScheme.onSurfaceVariant.copy(alpha = 0.36f),
                 bandColors = bandColors,
             )
-            AppUiStyle.HYPER -> CustomVisualColors(
+            AppUiStyle.HYPER, AppUiStyle.COSUI -> CustomVisualColors(
                 accent = oklabScheme.primary,
                 secondary = oklabScheme.tertiary,
                 warn = warnColor,
@@ -218,7 +218,7 @@ private fun rememberCustomVisualColors(): CustomVisualColors {
         val accent = when (uiStyle) {
             AppUiStyle.ONE -> Color(rememberActiveOneUiPalette().accent)
             AppUiStyle.MATERIAL -> expressive.primary
-            AppUiStyle.HYPER -> MiuixTheme.colorScheme.primary
+            AppUiStyle.HYPER, AppUiStyle.COSUI -> MiuixTheme.colorScheme.primary
         }
         val secondary = expressive.tertiary
         val warnColor = remember(accent, expressive.secondary, expressive.tertiary, expressive.error, isDark) {
@@ -259,7 +259,7 @@ private fun rememberCustomVisualColors(): CustomVisualColors {
                 zeroLine = expressive.onSurfaceVariant.copy(alpha = 0.36f),
                 bandColors = bandColors,
             )
-            AppUiStyle.HYPER -> {
+            AppUiStyle.HYPER, AppUiStyle.COSUI -> {
                 val sub = MiuixTheme.colorScheme.onSurfaceVariantSummary
                 CustomVisualColors(
                     accent = accent,
@@ -313,7 +313,7 @@ private fun rememberCustomVisualColors(): CustomVisualColors {
                 bandColors = DefaultBandAccentColors,
             )
         }
-        AppUiStyle.HYPER -> {
+        AppUiStyle.HYPER, AppUiStyle.COSUI -> {
             val primary = MiuixTheme.colorScheme.primary
             val sub = MiuixTheme.colorScheme.onSurfaceVariantSummary
             CustomVisualColors(

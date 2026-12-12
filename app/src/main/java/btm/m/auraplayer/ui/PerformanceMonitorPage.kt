@@ -335,6 +335,7 @@ fun PerformanceMonitorPage(
         AppUiStyle.HYPER -> tr("style_hyper", "Hyper")
         AppUiStyle.MATERIAL -> tr("style_material", "Material")
         AppUiStyle.ONE -> tr("style_one", "One")
+        AppUiStyle.COSUI -> tr("style_cosui", "ColorOS 17")
     }
     val glassMaterialLabel = settings.appGlassMaterial.label()
     val uiSummaryText = buildString {

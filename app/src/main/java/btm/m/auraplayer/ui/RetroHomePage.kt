@@ -200,6 +200,8 @@ internal fun HomePage(
                         AppUiStyle.ONE -> 26.dp
                         AppUiStyle.MATERIAL -> 22.dp
                         AppUiStyle.HYPER -> 16.dp
+                        AppUiStyle.COSUI -> 16.dp
+                        AppUiStyle.COSUI -> 16.dp
                     }
                     val tileBg = when {
                         activeHomeTheme != null -> if (isBlurBg) {

@@ -433,7 +433,7 @@ fun SongRow(
             }
             return
         }
-        AppUiStyle.HYPER -> Unit
+        AppUiStyle.HYPER, AppUiStyle.COSUI -> Unit
     }
     val hyperTargetBg = if (selectionMode && selected) {
         MiuixTheme.colorScheme.primaryContainer.copy(alpha = 0.38f)
@@ -1987,7 +1987,7 @@ internal fun CollectionPage(
             val rowCorner = when (LocalAppUiStyle.current) {
                 AppUiStyle.ONE -> 16.dp
                 AppUiStyle.MATERIAL -> 18.dp
-                AppUiStyle.HYPER -> 12.dp
+                AppUiStyle.HYPER, AppUiStyle.COSUI -> 12.dp
             }
             val rowShape = RoundedCornerShape(rowCorner)
             val floatingTint = cardContainerColor.copy(alpha = if (dark) 0.94f else 0.96f)

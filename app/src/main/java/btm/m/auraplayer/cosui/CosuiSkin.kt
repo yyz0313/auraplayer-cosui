@@ -15,6 +15,8 @@ import androidx.compose.ui.unit.dp
 import com.itos.coui.theme.CouiColorScheme
 import com.itos.coui.theme.CouiPresets
 import com.itos.coui.theme.CouiTheme
+import btm.m.auraplayer.ui.AppUiStyle
+import btm.m.auraplayer.ui.LocalAppUiStyle
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 /**
@@ -41,7 +43,7 @@ data class CosuiTokens(
 val LocalCosuiTokens = staticCompositionLocalOf {
     CosuiTokens(
         dark = false,
-        accent = Color(0xFF0A59F7),
+        accent = Color(0xFF0080FF),
         onAccent = Color.White,
         surface = Color(0xFFF7F8FA),
         container = Color.White,
@@ -82,7 +84,7 @@ fun ProvideCosuiSkin(content: @Composable () -> Unit) {
         )
     }
     CompositionLocalProvider(LocalCosuiTokens provides tokens) {
-        if (state.skinEnabled) {
+        if (state.skinEnabled || LocalAppUiStyle.current == AppUiStyle.COSUI) {
             CouiTheme(
                 darkTheme = dark,
                 colorScheme = CouiColorScheme(

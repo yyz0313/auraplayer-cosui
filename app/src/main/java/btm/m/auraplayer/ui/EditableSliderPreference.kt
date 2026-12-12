@@ -146,7 +146,7 @@ internal fun EditableSliderPreference(
                 )
             }
         }
-        AppUiStyle.HYPER -> {
+        AppUiStyle.HYPER, AppUiStyle.COSUI -> {
             top.yukonga.miuix.kmp.preference.SliderPreference(
                 value = sliderValue,
                 onValueChange = { position -> onValueChange(mapSliderPosition(position)) },

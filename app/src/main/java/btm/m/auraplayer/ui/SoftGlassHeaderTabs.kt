@@ -100,7 +100,7 @@ internal fun SoftGlassHeaderTabs(
             )
             return
         }
-        AppUiStyle.HYPER -> Unit
+        AppUiStyle.HYPER, AppUiStyle.COSUI -> Unit
     }
     val backdrop = LocalToolbarBackdrop.current
     val scheme = MiuixTheme.colorScheme

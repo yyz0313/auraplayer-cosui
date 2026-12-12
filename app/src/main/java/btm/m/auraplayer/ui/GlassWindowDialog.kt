@@ -391,7 +391,7 @@ fun GlassDialogButton(
             )
             return
         }
-        AppUiStyle.HYPER -> Unit
+        AppUiStyle.HYPER, AppUiStyle.COSUI -> Unit
     }
     top.yukonga.miuix.kmp.basic.Button(
         onClick = onClick,

@@ -313,7 +313,7 @@ fun GlassDropdownMenu(
                     )
                 }
             }
-            AppUiStyle.HYPER -> {
+            AppUiStyle.HYPER, AppUiStyle.COSUI -> {
                 BasicComponent(
                     modifier = Modifier.fillMaxWidth(),
                     insideMargin = CompactPreferencePadding,

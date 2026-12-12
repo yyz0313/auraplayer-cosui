@@ -609,6 +609,63 @@ internal object WidgetThemeEngine {
                 )
             }
 
+            WidgetStyle.COSUI -> {
+                val surface = if (effectiveDark) 0xFF1E1E1E.toInt() else 0xFFFFFFFF.toInt()
+                val background = if (effectiveDark) 0xFF000000.toInt() else 0xFFF0F1F2.toInt()
+                val segment = if (effectiveDark) 0xFF333333.toInt() else 0xFFE9EBEF.toInt()
+                val text = if (effectiveDark) 0xE6FFFFFF.toInt() else 0xE6000000.toInt()
+                val sub = if (effectiveDark) 0x8AFFFFFF.toInt() else 0x8A000000.toInt()
+                val accent = if (effectiveDark) 0xFF1A8CFF.toInt() else 0xFF0080FF.toInt()
+                val favContainer = lerpColor(segment, accent, if (effectiveDark) 0.30f else 0.16f)
+
+                WidgetStylePalette(
+                    effectiveStyle = effectiveStyle,
+                    effectiveBackground = effectiveBg,
+                    effectiveProgressStyle = effectiveProgress,
+                    effectiveGlowProgress = effectiveGlow,
+                    isDarkSurface = effectiveDark,
+                    titleColor = text,
+                    artistColor = sub,
+                    mutedColor = withAlpha(sub, 0.86f),
+                    accentColor = accent,
+                    trackBgColor = withAlpha(if (effectiveDark) COLOR_WHITE else COLOR_BLACK, if (effectiveDark) 0.14f else 0.10f),
+                    waveFillColor = withAlpha(accent, 0.22f),
+                    thumbFillColor = accent,
+                    thumbStrokeColor = if (effectiveDark) COLOR_WHITE else surface,
+                    usesButtonContainers = true,
+                    secondaryIsCircle = true,
+                    playUsesSquircle = true,
+                    playBgColor = accent,
+                    playIconColor = COLOR_WHITE,
+                    secondaryBgColor = segment,
+                    secondaryIconColor = text,
+                    auxBgColor = segment,
+                    auxIconColor = sub,
+                    auxActiveIconColor = accent,
+                    favBgColor = segment,
+                    favIconColor = sub,
+                    favActiveBgColor = favContainer,
+                    favActiveIconColor = accent,
+                    badgeBgColor = segment,
+                    badgeTextColor = accent,
+                    queueCardBgColor = surface,
+                    queueCardBorderColor = withAlpha(text, 0.08f),
+                    queueLabelColor = accent,
+                    queueSkipBgColor = segment,
+                    queueSkipIconColor = accent,
+                    borderColor = withAlpha(text, if (effectiveDark) 0.12f else 0.08f),
+                    topSheenColor = withAlpha(COLOR_WHITE, if (effectiveDark) 0.05f else 0.30f),
+                    surfaceGradStart = surface,
+                    surfaceGradMid = surface,
+                    surfaceGradEnd = lerpColor(surface, background, 0.22f),
+                    glowOrbColor = withAlpha(accent, if (effectiveDark) 0.18f else 0.10f),
+                    placeholderBgColor = segment,
+                    placeholderIconColor = sub,
+                    cornerRadiusDp = cornerDp,
+                    coverCornerDp = coverCornerDp,
+                )
+            }
+
             WidgetStyle.BLUR, WidgetStyle.FOLLOW_PLAYER -> {
                 val fg = oklabAmbient?.activeInk?.toArgb()
                     ?: if (effectiveDark) COLOR_WHITE else palette.neutral.tone(10)

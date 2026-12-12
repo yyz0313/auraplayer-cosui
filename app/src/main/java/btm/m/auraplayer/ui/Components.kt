@@ -111,7 +111,7 @@ fun Group(title: String, content: @Composable ColumnScope.() -> Unit) {
             OneUiGroup(title, content)
             return
         }
-        AppUiStyle.HYPER -> Unit
+        AppUiStyle.HYPER, AppUiStyle.COSUI -> Unit
     }
     Column(Modifier.fillMaxWidth()) {
         SmallTitle(title, insideMargin = PaddingValues(start = 12.dp, top = 4.dp, end = 12.dp, bottom = 4.dp))
@@ -148,7 +148,7 @@ fun Preference(
             )
             return
         }
-        AppUiStyle.HYPER -> Unit
+        AppUiStyle.HYPER, AppUiStyle.COSUI -> Unit
     }
     top.yukonga.miuix.kmp.preference.ArrowPreference(
         title = title,
@@ -171,7 +171,7 @@ fun SwitchPreference(title: String, summary: String? = null, checked: Boolean, e
             OneUiSwitchPreference(title = title, summary = summary, checked = checked, enabled = enabled, onCheckedChange = onCheckedChange)
             return
         }
-        AppUiStyle.HYPER -> Unit
+        AppUiStyle.HYPER, AppUiStyle.COSUI -> Unit
     }
     val scheme = MiuixTheme.colorScheme
     val hdr = LocalHdrHighlights.current

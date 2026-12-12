@@ -91,6 +91,7 @@ internal fun widgetStyleLabel(style: WidgetStyle): String = when (style) {
     WidgetStyle.BLUR -> tr("widget_style_blur", "极简光影")
     WidgetStyle.MATERIAL -> tr("widget_style_material", "Material 胶囊")
     WidgetStyle.ONE -> tr("widget_style_one", "One UI")
+    WidgetStyle.COSUI -> tr("widget_style_cosui", "ColorOS 卡片")
 }
 
 internal fun formatDesktopWidgetEntrySummary(config: DesktopWidgetConfig): String =
@@ -204,6 +205,7 @@ internal fun DesktopWidgetSettingsPage(
                         WidgetStyle.BLUR -> 0xFFC8AF1C.toInt()
                         WidgetStyle.MATERIAL -> 0xFFB87074.toInt()
                         WidgetStyle.ONE -> 0xFFE59A9D.toInt()
+                        WidgetStyle.COSUI -> 0xFF0080FF.toInt()
                         WidgetStyle.FOLLOW_PLAYER -> DEFAULT_WIDGET_SEED
                     }
                 }

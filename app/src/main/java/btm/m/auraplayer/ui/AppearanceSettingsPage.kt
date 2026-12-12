@@ -184,6 +184,9 @@ fun AppearanceSettingsPage(
                 SettingsHighlightItem("ui_scale") { UiScalePreference(model) }
             }
         }
+        item(key = "appearance_cosui") {
+            btm.m.auraplayer.cosui.ui.CosuiAppearanceSection(model)
+        }
     }
     HdrHighlightsConfirmation(
         show = confirmHdr,

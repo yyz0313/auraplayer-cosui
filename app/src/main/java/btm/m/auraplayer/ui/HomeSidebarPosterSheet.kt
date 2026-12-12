@@ -246,7 +246,7 @@ private fun rememberSidebarPosterPalette(
                 heatmapBase = cardAlt,
             )
         }
-        AppUiStyle.HYPER -> {
+        AppUiStyle.HYPER, AppUiStyle.COSUI -> {
             val neutralHyper = !colorStyle.isDynamicEnabled
             val baseSurface = if (isDark) miuixScheme.surfaceContainer else miuixScheme.surface
             val accent = miuixScheme.primary

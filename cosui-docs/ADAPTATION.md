@@ -8,18 +8,24 @@
 
 ### 现状
 
-上游本身已经在用 COUI-Kit（`io.github.itoseo:coui:0.0.1-alpha9`），但只用在歌单标题栏搜索与主题包裹。本分支新增：
+上游本身已经在用 COUI-Kit（`io.github.itoseo:coui:0.0.1-alpha9`），但只用在歌单标题栏搜索与主题包裹。v0.2.0 起，ColorOS 17 作为**第四套界面风格**接进上游主题体系，而不是另开一套设置：
 
-- `cosui/CosuiSkin.kt`：`ProvideCosuiSkin`，在 `ProvideAuraCouiTheme` 内层再包一层 `CouiTheme`，并提供 ColorOS 17 语义令牌 `CosuiTokens`（强调色、表面色、卡片/控件圆角）；
-- 皮肤开关（默认关闭）：`设置 → ColorOS 适配 → ColorOS 皮肤层`；
-- 「套用 ColorOS 蓝」：把上游外观里的自定义主题色写成 `#0A59F7`，全局立即生效（复用上游主题引擎，不额外造轮子）。
+- `ui/MaterialExpressiveTheme.kt`：`AppUiStyle` 增加 `COSUI`；`AuraUiTheme` 新增 COSUI 分支；
+- `cosui/CosuiMaterial.kt`：把 COUI-Kit `CouiPresets` 的官方表面色映射进 Miuix `Colors`（浅色 `#F0F1F2` 背景、白色卡片、`#1F000000` 分割线；深色纯黑背景、`#1E1E1E` 卡片）；
+- `ui/AppGlassMaterial.kt`：材质新增「ColorOS 纯色卡片」，玻璃入口遇到 COSUI 时回退为实色卡片；
+- `ui/navigation/NavigationStyle.kt` + `GlassNavigation.kt`：导航栏新增「ColorOS 悬浮导航栏」，胶囊底色/选中态走 COUI 令牌；
+- `cosui/ui/CosuiAppearanceSection.kt`：外观页新增「ColorOS 适配」分组，皮肤、流体云、锁屏歌词、系统入口、诊断都在这里；界面风格为 ColorOS 17 时用 COUI-Kit 原生 `Group`/`Item`/`Divider`/`Switch` 渲染；
+- 桌面小组件新增「ColorOS 卡片」样式，走 COUI 官方蓝 `#0080FF`。
 
-### 为什么没有一次性全量换皮
+### 关于枚举扩散的取舍
 
-上游有 280 个 Kotlin 文件、Hyper/Material/One 三套界面风格，且多处 `when (LocalAppUiStyle.current)` 是穷尽分支。直接给 `AppUiStyle` 加枚举值会连锁改几十个文件，后续每次上游更新都会冲突。因此采用**增量皮肤**：
+给 `AppUiStyle` 加 `COSUI` 会触发所有穷尽 `when` 的编译错误。本分支的做法是：**逐个补齐 `COSUI` 分支**，多数与 Hyper/Material 同臂（复用 Miuix 组件或同一套配色），只改分支标签、不重写逻辑。代价是上游改这些文件时可能出现机械冲突；收益是它真正成为一套可选界面风格，而不是覆盖在设置页外面的“皮肤开关”。
 
-1. 先把主题/令牌/入口打通（本版本）；
-2. 再按页面迁移到 COUI 组件（路线图 R2），每页一个提交，冲突可局部解决。
+### 版本选择
+
+- 当前跟随上游 `0.0.1-alpha9`：与上游 Kotlin 2.3.21 / Compose 版本对齐，避免升级依赖导致全仓库回归；
+- Maven Central 已有 `17.0.0`（要求 Kotlin 2.4.20、Compose 1.13、navigation3），升级需要连同 Kotlin/Compose 一起动，属于独立任务；
+- 本分支只使用 alpha9 已公开的 `CouiTheme`、`CouiPresets`、`CouiPageDefaults`、`Group`/`Item`/`Switch`/`Divider`，不碰内部 API。
 
 ### COUI 版本升级路径
 
@@ -74,7 +80,7 @@
 | 能力 | 实现方式 | 状态 |
 |---|---|---|
 | 系统锁屏媒体卡片（封面/标题/进度/播放控制） | 上游 Media3 `MediaSession` + 媒体通知，元数据已包含标题、歌手、专辑、时长、封面 | ✅ 直接复用 |
-| 锁屏歌词（通用） | `OppoScreenLyricsController`：息屏时发 `IMPORTANCE_LOW`、无声、`VISIBILITY_PUBLIC` 的通知显示当前歌词行；亮屏/解锁立即撤销 | ✅ 默认关闭，可在「ColorOS 适配」打开 |
+| 锁屏歌词（通用） | `OppoScreenLyricsController`：息屏时发 `IMPORTANCE_LOW`、无声、`VISIBILITY_PUBLIC` 的通知显示当前歌词行；亮屏/解锁立即撤销 | ✅ 默认关闭，可在「外观 → ColorOS 适配」打开 |
 | ColorOS 16 锁屏岛歌词 | 系统合作能力，需 OPPO 白名单 | ⚠️ 无法直接接入 |
 | 背屏播放页 | 上游 `RearPlayerActivity` 已 `showWhenLocked` | ✅ 上游能力 |
 
@@ -108,8 +114,8 @@
 
 | 编号 | 事项 | 验收标准 |
 |---|---|---|
-| R1 | 首次 CI 编译通过 | Actions 绿；Debug APK 可安装启动；`cosui_settings` 页面可打开 |
-| R2 | 逐页 COUI 迁移 | 首页/播放页/设置页使用 COUI 组件与令牌，三套上游风格不回归 |
+| R1 | 首次 CI 编译通过 | Actions 绿；Debug/Release APK 可安装启动；`主题与颜色 → 界面风格` 可选 ColorOS 17 |
+| R2 | 逐页 COUI 迁移 | 首页/播放页/设置页使用 COUI 组件与令牌，四套界面风格不回归 |
 | R3 | 流体云后端 | 拿到授权后，状态栏出现官方媒体卡片，进度/切歌/歌词同步 |
 | R4 | 应用内更新 | 指向本仓库 Release 的 `update.json`，不再提示上游版本 |
 | R5 | 设置搜索 | 「ColorOS 适配」进入 `SettingsSearch` 索引 |

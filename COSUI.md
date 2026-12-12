@@ -30,7 +30,10 @@ auraplayer-cosui:main        ●──●──●       上游 + 本分支适�
 | 方向 | 内容 | 状态 | 位置 |
 |---|---|---|---|
 | COUI | ColorOS 17 语义令牌（强调色/表面/圆角）、COUI 主题宿主、皮肤开关 | ✅ 已落地（基础层） | `cosui/CosuiSkin.kt` |
-| COUI | 设置页「ColorOS 适配」使用令牌渲染 | ✅ 已落地 | `cosui/ui/CosuiSettingsPage.kt` |
+| COUI | 界面风格新增 `ColorOS 17`，接入上游主题引擎（表面/卡片/分割线全部换成 COUI 官方色值） | ✅ 已落地（v0.2.0） | `ui/MaterialExpressiveTheme.kt`、`cosui/CosuiMaterial.kt` |
+| COUI | 材质新增 `ColorOS 纯色卡片`；底部导航栏新增 `ColorOS 悬浮导航栏` | ✅ 已落地（v0.2.0） | `ui/AppGlassMaterial.kt`、`ui/navigation/` |
+| COUI | 外观页内置「ColorOS 适配」分组；ColorOS 17 风格下用 COUI 原生 Group/Item/Switch 渲染 | ✅ 已落地（v0.2.0） | `cosui/ui/CosuiAppearanceSection.kt` |
+| COUI | 桌面小组件新增 `ColorOS 卡片` 样式（白/黑卡片、COUI 蓝、实色分段） | ✅ 已落地（v0.2.0） | `widget/WidgetThemeEngine.kt` |
 | COUI | 逐页替换为 COUI 组件（首页、播放页、设置页…） | 🚧 待办（路线图 R2） | — |
 | 流体云 | 播放快照 → 标题/歌手/当前歌词行/进度，写入 MediaSession extras | ✅ 已落地 | `cosui/oppo/OppoFluidCloud.kt` |
 | 流体云 | `FluidCloudBackend` 扩展点（接 OPPO 官方 Seedling SDK） | ✅ 接口就绪，等待 OPPO 授权 | 同上 |
@@ -55,10 +58,11 @@ app/src/main/java/btm/m/auraplayer/cosui/   # 本分支自有代码（新增，�
 │   ├── OppoFluidCloud.kt                    # 播放快照 + MediaSession extras + 后端接口
 │   ├── OppoScreenLyricsController.kt        # 锁屏歌词通知
 │   └── OppoIntents.kt                       # 系统设置页跳转（带回退）
-└── ui/CosuiSettingsPage.kt                  # 设置 → ColorOS 适配
+├── CosuiMaterial.kt                         # COUI 官方表面色 → Miuix Colors 映射
+└── ui/CosuiAppearanceSection.kt             # 外观页内置的 ColorOS 分组（COUI 原生组件）
 ```
 
-上游 Kotlin 文件只改了 5 个、共 15 行插入，另加清单 7 行与 README 7 行抬头（见 [cosui-docs/UPSTREAM_DIFF.md](cosui-docs/UPSTREAM_DIFF.md)），目的是把冲突面压到最小。
+上游文件改动集中在枚举分支与配色映射：24 个 Kotlin 文件、约 190 行插入，不改变既有三套风格的行为（见 [cosui-docs/UPSTREAM_DIFF.md](cosui-docs/UPSTREAM_DIFF.md)）。新增 `AppUiStyle.COSUI` 后，所有穷尽 `when` 都补了 `COSUI` 分支（多数与 Hyper/Material 同臂），因此上游改动这些文件时可能产生**机械冲突**：按“保留上游逻辑 + 把 COSUI 加进同一臂”处理即可。
 
 ## 4. 构建
 
@@ -77,7 +81,7 @@ Windows：
 ```
 
 - **CI 构建**：push 到 `main`、手动触发、或上游同步成功后自动执行，产物在 Actions 与 `cosui-latest` Release；
-- **签名**：在仓库 Secrets 配置 `SIGNING_KEY_BASE64`、`KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD` 后，CI 会额外产出已签名 Release APK；未配置时只产出 Debug APK。
+- **正式版签名**：仓库 Secrets 已配置 `SIGNING_KEY_BASE64`、`KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD`，CI 会同时产出 `-debug.apk` 和已签名 `-release.apk`；签名密钥与口令只保存在维护者本地，不进入仓库。
 - 首次安装提示：本分支用自己的签名，和官方包名相同但签名不同，覆盖安装会失败，需要先卸载官方版本。
 
 ## 5. 发布到自己的 GitHub（保持 fork 关系）
@@ -104,7 +108,7 @@ git push -u origin main
 
 ## 6. 已知限制（如实说明）
 
-1. **代码已在本地编译通过，但未经真机运行验证**：Debug APK 由 JDK 21.0.13 + SDK 37.2 + NDK 29 实际构建成功（`BUILD SUCCESSFUL`，包名/版本/`cosui` 类均已核对）；播放、锁屏、流体云等运行时行为仍需在 ColorOS 真机上按 [cosui-docs/CHECKLIST.md](cosui-docs/CHECKLIST.md) 第 2 节逐项验证。
+1. **代码已在本地编译通过，但未经真机运行验证**：Debug / Release 均由 JDK 21.0.13 + SDK 37.2 + NDK 29 实际构建成功（`BUILD SUCCESSFUL`）；UI 观感、播放、锁屏、流体云等运行时行为仍需在 ColorOS 真机上按 [cosui-docs/CHECKLIST.md](cosui-docs/CHECKLIST.md) 第 2 节逐项验证。
 2. **流体云媒体胶囊**由系统 `com.oplus.mediacontroller` 按白名单渲染，普通包名不会出现胶囊；要真正出现官方卡片，需要走 OPPO 泛在服务授权 + SeedlingSupportSDK。
 3. **锁屏岛歌词**是 ColorOS 16 的合作能力（目前公开的都是酷狗、网易云等），三方无法直接接入；本分支提供的是通用「锁屏歌词通知」。
 4. **应用内更新**仍指向上游 `ColdP/auraplayer-updateinfo`，本分支未接管（路线图 R4）。

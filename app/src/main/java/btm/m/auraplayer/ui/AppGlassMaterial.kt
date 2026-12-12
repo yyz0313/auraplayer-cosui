@@ -2,7 +2,9 @@
 package btm.m.auraplayer.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.CornerSize
@@ -46,6 +48,7 @@ import top.yukonga.miuix.kmp.material.GlassShadow
 import top.yukonga.miuix.kmp.material.GlassShadows
 import top.yukonga.miuix.kmp.material.GlassShape
 import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 internal val LocalAppGlassMaterial = staticCompositionLocalOf { AppGlassMaterial.GLASS }
 internal val LocalLiquidGlassVersion = staticCompositionLocalOf { LiquidGlassVersion.V26 }
@@ -58,10 +61,15 @@ internal fun usesHyperGlass(): Boolean = LocalAppGlassMaterial.current == AppGla
 @ReadOnlyComposable
 internal fun usesSoftGlass(): Boolean = LocalAppGlassMaterial.current == AppGlassMaterial.SOFT_GLASS
 
+@Composable
+@ReadOnlyComposable
+internal fun usesCosuiMaterial(): Boolean = LocalAppGlassMaterial.current == AppGlassMaterial.COSUI
+
 internal fun AppGlassMaterial.label(): String = when (this) {
     AppGlassMaterial.GLASS -> tr("app_glass_material_glass", "Liquid Glass")
     AppGlassMaterial.HYPER_GLASS -> tr("app_glass_material_hyper", "Hyper Glass")
     AppGlassMaterial.SOFT_GLASS -> tr("app_glass_material_soft", "柔光玻璃")
+    AppGlassMaterial.COSUI -> tr("app_glass_material_cosui", "ColorOS 纯色卡片")
 }
 
 @Composable
@@ -186,6 +194,13 @@ internal fun Modifier.drawAppGlassBackdrop(
     layerBlock: (GraphicsLayerScope.() -> Unit)? = null,
     onDrawSurface: (DrawScope.() -> Unit)? = null,
 ): Modifier {
+    if (usesCosuiMaterial()) {
+        val fill = MiuixTheme.colorScheme.surface
+        return this
+            .clip(shape())
+            .background(fill)
+            .then(if (onDrawSurface != null) Modifier.drawBehind(onDrawSurface) else Modifier)
+    }
     if (!usesHyperGlass()) {
         return drawLiquidGlassBackdrop(
             backdrop = backdrop,
@@ -212,6 +227,13 @@ internal fun Modifier.drawAppGlassPlainBackdrop(
     effects: BackdropEffectScope.() -> Unit,
     onDrawSurface: DrawScope.() -> Unit,
 ): Modifier {
+    if (usesCosuiMaterial()) {
+        val fill = MiuixTheme.colorScheme.surface
+        return this
+            .clip(shape())
+            .background(fill)
+            .drawBehind(onDrawSurface)
+    }
     if (usesSoftGlass()) {
         return softGlassSurface(backdrop, shape(), highlight = false, shadow = null, onDrawSurface = onDrawSurface)
     }
@@ -241,6 +263,15 @@ internal fun AuraCapsuleGlassFloatingToolbar(
 ) {
     val capsuleShape = remember {
         GlassShape(CornerSize(50), CornerSize(50), CornerSize(50), CornerSize(50))
+    }
+    if (usesCosuiMaterial()) {
+        Box(
+            modifier
+                .clip(CircleShape)
+                .background(MiuixTheme.colorScheme.surface)
+                .padding(outSidePadding)
+        ) { content() }
+        return
     }
     if (usesHyperGlass()) {
         GlassFloatingToolbar(

@@ -290,7 +290,7 @@ internal fun CustomNavigation(
                 tabs = tabs,
                 selectedIndex = selectedIndex,
                 style = style,
-                floating = style == NavigationStyle.HYPER_OS_FLOATING || style == NavigationStyle.HARMONY_OS_FLOATING || forceFloatingGlass,
+                floating = style == NavigationStyle.HYPER_OS_FLOATING || style == NavigationStyle.HARMONY_OS_FLOATING || style == NavigationStyle.COSUI || forceFloatingGlass,
                 harmonyFloating = style == NavigationStyle.HARMONY_OS_FLOATING,
                 backdrop = backdrop,
                 softGlass = selectedStyle == NavigationStyle.SOFT_GLASS,
@@ -557,6 +557,11 @@ private fun TrailingActionButton(
             Color(0xFF1B1B1B)
         } else {
             Color(0xFFFFFFFF)
+        }
+        NavigationStyle.COSUI -> if (isDarkTheme) {
+            Color(0xFF1F2023).copy(alpha = 0.94f)
+        } else {
+            Color.White.copy(alpha = 0.94f)
         }
     }
     val actionInteractionSource = remember { MutableInteractionSource() }

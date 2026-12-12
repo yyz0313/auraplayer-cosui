@@ -173,6 +173,7 @@ internal fun IosUsbVolumeHud(
         NavigationStyle.HYPER_OS -> if (isDarkTheme) Color(0xFF242424).copy(alpha = 0.88f) else Color(0xFFF5F5F5).copy(alpha = 0.82f)
         NavigationStyle.MATERIAL -> if (isDarkTheme) Color(0xFF282430) else Color(0xFFECE6F0)
         NavigationStyle.ONE -> if (isDarkTheme) Color(0xFF1B1B1B) else Color(0xFFFFFFFF)
+        NavigationStyle.COSUI -> if (isDarkTheme) Color(0xFF1F2023).copy(alpha = 0.94f) else Color.White.copy(alpha = 0.94f)
     }
     val density = LocalDensity.current
     val accentColor = MiuixTheme.colorScheme.primary

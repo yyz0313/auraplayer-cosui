@@ -1190,7 +1190,6 @@ private fun DetailPage(route: String, model: AuraViewModel, back: () -> Unit, op
         "tagEditor" -> tr("tag_editor", "标签编辑器")
         "settings" -> tr("settings", "设置")
         "appearance_settings" -> tr("appearance", "外观")
-        "cosui_settings" -> tr("cosui_settings", "ColorOS 适配")
         "cloud_settings" -> tr("cloud", "云端")
         "local_settings" -> tr("local", "本地")
         "search_settings" -> tr("category_search_title", "搜索")
@@ -1671,7 +1670,6 @@ private fun DetailPage(route: String, model: AuraViewModel, back: () -> Unit, op
                 onDismissSearch = closeSettingsSearch,
             )
             "appearance_settings" -> AppearanceSettingsPage(model, contentPadding, open)
-            "cosui_settings" -> btm.m.auraplayer.cosui.ui.CosuiSettingsPage(model, contentPadding)
             "cloud_settings" -> {
                 val highlightController = LocalSettingsHighlight.current
                 val highlightTarget = highlightController?.current

@@ -9,7 +9,8 @@ enum class NavigationStyle(val preferenceValue: String, val displayName: String)
     HARMONY_OS_FLOATING("harmony_os_floating", "Harmony 悬浮导航栏"),
     MATERIAL("material", "Material 导航栏"),
     ONE("one", "One UI 导航栏"),
-    SOFT_GLASS("soft_glass", "柔光玻璃导航栏");
+    SOFT_GLASS("soft_glass", "柔光玻璃导航栏"),
+    COSUI("cosui", "ColorOS 悬浮导航栏");
 
     val layoutStyle: NavigationStyle
         get() = if (this == SOFT_GLASS) HYPER_OS_FLOATING else this
